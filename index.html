@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PharmLens: pharmacological mechanism-guided collaborative LLM agents for molecular property prediction. Explore the framework, benchmark results, and evidence-grounded rationales.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PharmLens | Mechanism-guided molecular property prediction">
+  <meta property="og:description" content="From biological mechanisms to molecular evidence. Collaborative LLM agents for molecular property prediction.">
+  <title>PharmLens | Molecular Property Prediction</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261231-11">
+  <script src="script.js?v=20261231-3" defer></script>
+  <script src="interaction-data.js?v=20261231-11" defer></script>
+  <script src="protein-cartoon.js?v=20261231-9" defer></script>
+  <script src="interaction.js?v=20261231-11" defer></script>
+  <script src="physchem.js?v=20261231-9" defer></script>
+  <script src="demo.js?v=20261231-9" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="navigation" aria-label="Page sections">
+  <a class="wordmark" href="#top">Pharm<span>Lens</span></a>
+  <div><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="#citation">BibTeX</a></div>
+</nav>
+<main id="main">
+  <header class="hero container" id="top">
+    <span class="acceptance">ICLR 2027</span>
+    <h1>Pharmacological Mechanism-Guided Collaborative LLM Agents for Molecular Property Prediction</h1>
+    <div class="authors"> <span>Yoonju Kim<sup>1*</sup></span> <span>Seungyeon Choi<sup>1*</sup></span> <span>Seungyong Lee<sup>1</sup></span> <span>Hwanhee Kim<sup>1</sup></span> <span>Sanghyun Park<sup>1</sup></span></div>
+    <p class="affiliation"><sup>1</sup> Yonsei University</p>
+    <p class="equal">* Equal contribution</p>
+    <div class="resource-links">
+      <a class="pill" href="./"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper (Coming Soon)</a>
+      <a class="pill" href="./"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>Code (Coming Soon)</a>
+      <a class="pill" href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h6v8H4zM14 6h6v8h-6zM10 14c0 4-2 5-4 5m14-5c0 4-2 5-4 5"/></svg>BibTeX</a>
+    </div>
+  </header>
+
+  <section class="teaser container" aria-labelledby="teaser-title">
+    <h2 id="teaser-title">From biological mechanisms to molecular evidence.</h2>
+    <p class="lead">Collaborative agents connect physicochemical properties, protein relations, and binding structures to predict molecular properties.</p>
+    <figure>
+      <img src="assets/framework-original.png" width="7688" height="3536" alt="PharmLens framework: scientific literature informs ligand-centric and pathway-centric knowledge; physicochemical, protein-relation, and interaction agents acquire evidence for a prediction agent." fetchpriority="high">
+      <figcaption><strong>PharmLens at a glance.</strong> Property-specific knowledge guides what to measure, which biological relations to evaluate, and how to integrate the resulting evidence.</figcaption>
+    </figure>
+    <div class="highlights">
+      <div><strong>0.741</strong><span>Mean Macro-F1 on TDC</span><small>Four in vivo endpoints</small></div>
+      <div><strong>0.546</strong><span>Macro-F1 on property cliffs</span><small>UniTox · average across four groups</small></div>
+      <div><strong>80.3<span>%</span></strong><span>Ranked first by experts</span><small>Aggregated rationale assessments</small></div>
+    </div>
+  </section>
+
+  <section id="abstract" class="section band">
+    <div class="reading-width">
+      <p class="eyebrow">The idea</p><h2>Abstract</h2>
+      <p class="abstract">Molecular property prediction has advanced on the premise that properties follow from a sufficiently precise representation of structure. LLMs have extended this paradigm by aligning molecular and textual representations, retrieving analogous molecules, and learning step-wise reasoning over structure. In all of these, the property is still predicted directly from structure, without passing through the biological context in which it arises. A molecular property, however, is observed as the outcome of a molecule engaging targets in vivo and triggering downstream events, and a prediction that does not pass through that mechanism remains an extrapolation of structural similarity. We reformulate property prediction as mechanism-grounded evidence reasoning and propose PharmLens, a multi-agent framework that realizes this formulation. For a given property, agents at the physicochemical, target-relation, and binding-structure levels establish the specified factors on the query molecule by tool-based measurement, and the resulting evidence is integrated over the relational logic. Across in vivo endpoints from TDC and organ-toxicity tasks from UniTox, PharmLens achieves strong performance on both benchmarks, and it retains this margin on property cliffs, where structurally similar molecules carry opposite labels and label-trained predictors fall off most sharply. Its rationales are also consistently favored across all three evaluations.</p>
+    </div>
+  </section>
+
+  <section id="method" class="section container">
+    <p class="eyebrow">How it works</p><h2>Knowledge guides the investigation.</h2>
+    <p class="section-intro">A property-specific mechanism specification connects what matters biologically to the evidence needed for each molecule.</p>
+    <div class="steps">
+      <article><span class="step-number">01</span><h3>Specify the mechanism</h3><p>Build a literature-grounded specification of molecular factors, relevant proteins, and functional relations for the target property.</p></article>
+      <article><span class="step-number">02</span><h3>Acquire the evidence</h3><p>Measure physicochemical descriptors and evaluate protein relations. Selectively inspect protein–ligand interactions when relation evidence is insufficient.</p></article>
+      <article><span class="step-number">03</span><h3>Integrate and explain</h3><p>Interpret evidence through each relation’s biological role, retain uncertainty in unresolved hypotheses, and produce a prediction with a rationale.</p></article>
+    </div>
+    <p class="method-note"><strong>Evidence with an explicit scope.</strong> Binding compatibility provides auxiliary structural evidence; unresolved functional relations remain uncertain in the final assessment.</p>
+  </section>
+
+  <section id="results" class="section band">
+    <div class="container">
+      <p class="eyebrow">Benchmark results</p><h2>Better predictions across biological endpoints.</h2>
+      <p class="section-intro">PharmLens achieves the highest average scores among the evaluated LLM-based systems on TDC and UniTox.</p>
+      <div class="result-controls" role="group" aria-label="Choose benchmark"><button class="selected" type="button" data-benchmark="tdc" aria-pressed="true">TDC · in vivo properties</button><button type="button" data-benchmark="unitox" aria-pressed="false">UniTox · organ toxicity</button></div>
+      <div id="benchmark-content" aria-live="polite" aria-atomic="true">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Benchmark scores; scroll horizontally on small screens">
+          <table id="results-table" aria-label="TDC Macro-F1 benchmark results">
+            <thead><tr><th scope="col">Model</th><th scope="col">BBBP</th><th scope="col">DILI</th><th scope="col">HIA</th><th scope="col">Bioavailability</th><th scope="col">Average</th></tr></thead>
+            <tbody><tr class="model-family"><th scope="rowgroup" colspan="6">General LLMs</th></tr><tr><th scope="row">Llama3.1</th><td>0.424</td><td>0.427</td><td>0.534</td><td>0.537</td><td>0.481</td></tr><tr><th scope="row">GPT-4o</th><td>0.613</td><td>0.553</td><td>0.637</td><td>0.626</td><td>0.607</td></tr><tr><th scope="row">DeepSeek-V4-Pro</th><td>0.668</td><td>0.659</td><td>0.718</td><td>0.659</td><td>0.676</td></tr><tr><th scope="row">Qwen3.7-max</th><td>0.701</td><td>0.615</td><td>0.805</td><td>0.616</td><td>0.684</td></tr></tbody>
+            <tbody><tr class="model-family"><th scope="rowgroup" colspan="6">Domain LLMs</th></tr><tr><th scope="row">Galactica 30B</th><td>0.565</td><td>0.324</td><td>0.332</td><td>0.479</td><td>0.425</td></tr><tr><th scope="row">TxGemma-Chat-27B</th><td>0.616</td><td>0.552</td><td>0.541</td><td>0.585</td><td>0.574</td></tr></tbody>
+            <tbody><tr class="model-family"><th scope="rowgroup" colspan="6">Molecular LLMs</th></tr><tr><th scope="row">Mol-LLaMA</th><td>0.508</td><td>0.426</td><td>0.509</td><td>0.449</td><td>0.472</td></tr><tr><th scope="row">EDT-Former</th><td>0.549</td><td>0.350</td><td>0.466</td><td>0.433</td><td>0.449</td></tr></tbody>
+            <tbody><tr class="model-family"><th scope="rowgroup" colspan="6">Multi-Agents</th></tr><tr><th scope="row">CLADD</th><td>0.603</td><td>0.411</td><td>0.538</td><td>0.538</td><td>0.522</td></tr><tr class="ours"><th scope="row">PharmLens <span>Ours</span></th><td>0.726</td><td>0.669</td><td>0.875</td><td>0.694</td><td>0.741</td></tr></tbody>
+          </table>
+        </div>
+        <p id="benchmark-note" class="table-note">Representative models from each model family in the paper. Average is the unweighted mean across four endpoints. BBBP: blood–brain barrier penetration; DILI: drug-induced liver injury; HIA: human intestinal absorption.</p>
+      </div>
+      <noscript><p>The TDC results are shown above. The paper includes the complete UniTox results.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section container split cliff-section" aria-labelledby="cliff-title">
+    <div><p class="eyebrow">Beyond structural similarity</p><h2 id="cliff-title">Similar molecules.<br>Different outcomes.</h2><p>Property cliffs are structurally similar molecules with opposite toxicity labels. They challenge predictions that depend on structural similarity alone.</p><p>On the UniTox cliff subset, PharmLens reaches an average Macro-F1 of <strong>0.546</strong>, compared with <strong>0.483</strong> for the strongest evaluated LLM-based baseline. Removing relation or interaction evidence reduces performance, with larger decreases on the cliff subset.</p><p class="small-note">Cliff pairs have opposite labels and similarity &gt; 0.9 under at least one of three structural similarity measures.</p></div>
+    <figure><img src="assets/property-cliffs.png" alt="Paper figure comparing distinguished rate and accuracy on property-cliff pairs across PharmLens and baseline models." loading="lazy" width="1000" height="852"><figcaption>Pair-level evaluation on property cliffs. See the paper for metric definitions and the complete comparison.</figcaption></figure>
+  </section>
+
+  <section class="section band" aria-labelledby="rationale-title">
+    <div class="container">
+      <p class="eyebrow">Evidence-grounded rationales</p><h2 id="rationale-title">Useful predictions. Informative explanations.</h2>
+      <p class="section-intro">Rationales are evaluated through downstream prediction, independent LLM judges, and domain experts.</p>
+      <div class="rationale-figures">
+        <figure><img src="assets/expert-evaluation.png" alt="Expert ranking distributions for Bioavailability rationales, with PharmLens ranked first in 80.3 percent of assessments." loading="lazy" width="1200" height="950"><figcaption>Expert preferences on Bioavailability rationales. Rank 1 indicates the highest assessed quality.</figcaption></figure>
+        <figure><img src="assets/llm-evaluation.png" alt="Three LLM judges score Bioavailability rationales on overall quality, specificity, fidelity, and insightfulness. PharmLens achieves the highest scores on all four criteria." loading="lazy" width="1800" height="549"><figcaption>Three LLM judges evaluate Bioavailability rationales on four criteria, each scored from 1 to 5.</figcaption></figure>
+      </div>
+      <div class="rationale-summaries">
+        <article><h3>Preferred by domain experts</h3><p>PharmLens ranks first in <strong>80.3%</strong> of aggregated expert assessments, with a mean rank of <strong>1.42</strong>.</p></article>
+        <article><h3>Useful for downstream prediction</h3><p>Adding PharmLens rationales to SMILES improves mean ModernBERT AUROC from <strong>79.90 to 82.69</strong> across four endpoints. Explicit prediction-label sentences are removed before this evaluation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="section band" aria-labelledby="demo-title">
+    <div class="container">
+      <p class="eyebrow">Inside PharmLens</p>
+      <h2 id="demo-title">Follow the agents, from input to prediction.</h2>
+      <p class="section-intro">Explore how Hydroxyzine’s molecular evidence supports the cardiotoxicity prediction reported in the paper.</p>
+      <div class="agent-demo">
+        <div class="demo-heading"><strong>Hydroxyzine <span>→ Cardiotoxicity</span></strong></div>
+        <p class="demo-disclaimer">Follow the requests, evidence, and handoffs between agents. This illustrative replay uses precomputed case results.</p>
+        <div class="demo-case">
+          <img class="case-molecule" src="assets/interaction/hydroxyzine.svg" width="480" height="240" alt="2D molecular structure of Hydroxyzine">
+          <div class="case-identity"><span class="case-label">Case study</span><strong>Hydroxyzine</strong><span class="case-property">Cardiotoxicity</span></div>
+          <p class="case-smiles">SMILES: <code>OCCOCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1</code></p>
+        </div>
+        <div class="lab-shortcut"><button type="button" id="explore-interaction">Explore the hERG binding evidence <span aria-hidden="true">↗</span></button></div>
+        <div class="demo-toolbar"><div><button type="button" id="demo-play" class="demo-primary">Play walkthrough</button><button type="button" id="demo-next">Next step →</button><button type="button" id="demo-reset">Reset</button></div><span id="demo-progress" role="status">Step 1 of 6 · Input</span></div>
+        <nav class="demo-stages" aria-label="Agent walkthrough stages">
+          <button type="button" data-demo-step="0" aria-current="step"><span>01</span>Input</button>
+          <button type="button" data-demo-step="1"><span>02</span>Specification</button>
+          <button type="button" data-demo-step="2"><span>03</span>Physicochemical</button>
+          <button type="button" data-demo-step="3"><span>04</span>Protein relations</button>
+          <button type="button" data-demo-step="4"><span>05</span>Interactions</button>
+          <button type="button" data-demo-step="5"><span>06</span>Prediction</button>
+        </nav>
+        <div class="demo-network" aria-label="Agent collaboration map">
+          <div class="network-caption"><span>Agent collaboration</span><span id="demo-network-caption">A fixed molecule enters a property-guided investigation.</span></div>
+          <div class="network-canvas">
+            <svg class="network-wires" viewBox="0 0 960 230" preserveAspectRatio="none" aria-hidden="true">
+              <path data-edge="spec-phys" d="M185 115 H220 V52 H263"/>
+              <path data-edge="spec-rel" d="M185 115 H220 V178 H263"/>
+              <path data-edge="phys-pred" d="M443 52 H730 V115 H775"/>
+              <path data-edge="rel-int" d="M443 178 H520"/>
+              <path data-edge="int-pred" d="M700 178 H730 V115 H775"/>
+              <path data-edge="rel-pred" d="M353 214 V226 H865 V152"/>
+            </svg>
+            <div class="agent-node node-spec" data-agent="spec"><span class="node-icon" aria-hidden="true">K</span><strong>Knowledge</strong><small>Property specification</small><span class="node-status">Waiting</span></div>
+            <div class="agent-node node-phys" data-agent="phys"><span class="node-icon" aria-hidden="true">Φ</span><strong>Physicochemical</strong><small>Descriptors · RDKit</small><span class="node-status">Waiting</span></div>
+            <div class="agent-node node-rel" data-agent="rel"><span class="node-icon" aria-hidden="true">P</span><strong>Protein relations</strong><small>Relation evaluators</small><span class="node-status">Waiting</span></div>
+            <div class="agent-node node-int" data-agent="int"><span class="node-icon" aria-hidden="true">↔</span><strong>Interaction</strong><small>UniDock · PLIP</small><span class="node-status">Waiting</span></div>
+            <div class="agent-node node-pred" data-agent="pred"><span class="node-icon" aria-hidden="true">Σ</span><strong>Prediction</strong><small>Mechanistic integration</small><span class="node-status">Waiting</span></div>
+          </div>
+          <div class="network-legend"><span><i></i> Current agent</span><span>Solid connections: evidence flow</span><span>Dashed bypass: resolved relations</span></div>
+        </div>
+        <section id="physchem-lab" class="interaction-lab physchem-lab" aria-labelledby="physchem-title" hidden>
+          <div class="lab-heading"><div><span class="lab-kicker">Inside the Physicochemical Agent</span><h3 id="physchem-title">From molecular structure to property evidence.</h3></div></div>
+          <p class="lab-intro">Inspect structural motifs, collect RDKit descriptors, and interpret the profile using the cardiotoxicity specification.</p>
+          <nav class="lab-tabs physchem-tabs" aria-label="Physicochemical operations"><button data-phys-phase="0" type="button">01 · Structure</button><button data-phys-phase="1" type="button">02 · Descriptors</button><button data-phys-phase="2" type="button">03 · Interpretation</button></nav>
+          <div class="physchem-body"><figure><img id="physchem-structure" src="assets/interaction/hydroxyzine.svg" alt="Hydroxyzine molecular structure"><figcaption id="physchem-caption">Hydroxyzine · molecular graph</figcaption></figure><div id="physchem-results" aria-label="Physicochemical evidence"></div></div>
+          <p class="lab-source">Descriptors and agent interpretation from the recorded Hydroxyzine case. Structure highlights identify molecular motifs; descriptor values are replayed from the tool output.</p>
+        </section>
+        <section id="interaction-lab" class="interaction-lab" aria-labelledby="interaction-lab-title" hidden>
+          <div class="lab-heading"><div><span class="lab-kicker">Inside the Interaction Agent</span><h3 id="interaction-lab-title">From literature to the binding pocket.</h3></div><span class="lab-target">hERG · 8ZYO</span></div>
+          <p class="lab-intro">Build a reusable reference profile, then inspect Hydroxyzine against it. Explore the archived evidence at each step.</p>
+          <div class="lab-tabs" role="group" aria-label="Interaction analysis steps">
+            <button type="button" data-lab-step="0" aria-pressed="true"><span>01</span>Literature</button>
+            <button type="button" data-lab-step="1" aria-pressed="false"><span>02</span>References</button>
+            <button type="button" data-lab-step="2" aria-pressed="false"><span>03</span>Docking</button>
+            <button type="button" data-lab-step="3" aria-pressed="false"><span>04</span>PLIP contacts</button>
+            <button type="button" data-lab-step="4" aria-pressed="false"><span>05</span>Comparison</button>
+          </div>
+          <div id="lab-discovery"></div>
+          <div id="lab-structure" class="lab-structure" hidden>
+            <div class="pocket-view">
+              <div class="pocket-caption"><strong>Hydroxyzine in the hERG pocket</strong><span>Archived docked pose</span></div>
+              <canvas id="pocket-canvas" tabindex="0" aria-label="Rotatable 3D view of Hydroxyzine and the hERG backbone ribbons and helices. Drag or use arrow keys to rotate. Use plus and minus to zoom; Home resets the view." role="img">Archived Hydroxyzine pose in hERG. PLIP reports hydrophobic, hydrogen-bond, and pi-stacking contacts.</canvas>
+              <div class="pocket-tools"><span>Drag to rotate · + / − to zoom</span><div><button type="button" id="pocket-zoom-in" aria-label="Zoom into molecular structure">+</button><button type="button" id="pocket-zoom-out" aria-label="Zoom out of molecular structure">−</button><button type="button" id="pocket-reset">Reset view</button></div></div>
+              <div class="pocket-key"><span><i class="key-ligand"></i>Hydroxyzine</span><span><i class="key-protein"></i>Protein · ribbon / helix</span></div>
+            </div>
+            <div id="lab-analysis" class="lab-analysis"></div>
+          </div>
+          <p class="lab-source">Reference discovery, UniDock poses, and PLIP contact analysis. Search terms illustrate the method; the browser replays saved results rather than running a search or docking job.</p>
+        </section>
+        <div class="demo-exchange" aria-labelledby="exchange-title">
+          <div class="exchange-header"><h3 id="exchange-title">The case is ready.</h3><span id="exchange-progress">Select Play to follow the handoffs</span></div>
+          <ol id="demo-events" class="demo-events"></ol>
+        </div>
+      </div>
+      <noscript><p class="small-note">Enable JavaScript to explore the stages. In this case, Hydroxyzine has cLogP 3.06 and TPSA 35.94 Å². The reported hERG interaction assessment supports potent inhibition (confidence 0.75; docking score −7.81 kcal/mol), and the final case prediction is positive for cardiotoxicity.</p></noscript>
+    </div>
+  </section>
+
+  <section id="citation" class="section reading-width">
+    <div class="citation-heading"><div><p class="eyebrow">Reference</p><h2>BibTeX</h2></div></div>
+    <pre><code>Coming soon. The BibTeX entry will be added once the official version is available.</code></pre>
+  </section>
+</main>
+<footer><div class="reading-width"><a class="wordmark" href="#top">Pharm<span>Lens</span></a><p>Yonsei University</p><p class="attribution">Page layout inspired by <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>. Figures and results from the PharmLens paper.</p></div></footer>
+</body>
+</html>

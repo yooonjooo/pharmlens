@@ -1,0 +1,13 @@
+# 내부 경로/미공개 정보가 들어 있어 공개 저장소에 올리지 않음
+README.md
+scripts/
+assets/interaction/SOURCES.md
+
+# 페이지에서 링크되지 않는 원고 PDF (URL로 직접 접근 가능해짐)
+assets/pharmlens-paper.pdf
+
+# 페이지에서 참조되지 않는 구버전 개요 그림 (framework-original.png로 대체됨)
+assets/framework.png
+
+# 로컬 자격증명 (4단계에서 생성)
+.gh-*
